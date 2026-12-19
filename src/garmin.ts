@@ -59,13 +59,14 @@ async function getToken(env: Env, forceRefresh = false): Promise<string> {
       return stored.token;
     }
   }
-  if (!env.GARMIN_API_KEY) {
+  const apiKey = (env.GARMIN_API_KEY ?? env.Garmin_api_key ?? "").trim();
+  if (!apiKey) {
     throw new GarminError("The GARMIN_API_KEY secret is not set on this Worker.");
   }
   const base = env.GARMIN_API_BASE ?? DEFAULT_BASE;
   const response = await fetch(base + TOKEN_PATH, {
     method: "POST",
-    headers: { Accept: "*/*", Authorization: `ApiKey ${env.GARMIN_API_KEY.trim()}` },
+    headers: { Accept: "*/*", Authorization: `ApiKey ${apiKey}` },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!response.ok) {
