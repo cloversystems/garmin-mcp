@@ -1,0 +1,27 @@
+{
+  "name": "garmin-mcp",
+  "version": "1.0.0",
+  "description": "Private, read-only remote MCP server for my Garmin data, on Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc",
+    "test:mock": "node test/mock-garmin.mjs",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.5.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.37.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  },
+  "private": true,
+  "type": "module"
+}

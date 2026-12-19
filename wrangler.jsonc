@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "garmin-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // global_fetch_strictly_public: the Worker can only fetch public internet hosts.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // Holds OAuth clients, grants and hashed tokens, the sign-in attempt counter and the
+  // short-lived Garmin access token. Never health data. Created on first deploy.
+  "kv_namespaces": [{ "binding": "OAUTH_KV" }],
+  // No request logging: nothing about requests or responses is retained by Cloudflare.
+  "observability": { "enabled": false }
+  // Secrets (set with `wrangler secret put`, never committed):
+  //   GARMIN_API_KEY   - Garmin Connect Personal API key
+  //   AUTH_PASSPHRASE  - the passphrase you type to sign in (16+ characters)
+}
