@@ -23,5 +23,15 @@
     "wrangler": "^4.176.0"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "cloudflare": {
+    "bindings": {
+      "GARMIN_API_KEY": {
+        "description": "Your Garmin Personal API key. Create it at connect.garmin.com > Settings > Personal API Key. It is shown only once, so copy it straight away."
+      },
+      "AUTH_PASSPHRASE": {
+        "description": "Make up a passphrase of at least 16 characters and save it somewhere safe. You type it once when connecting Claude."
+      }
+    }
+  }
 }

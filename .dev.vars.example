@@ -1,0 +1,4 @@
+# The two secrets this Worker needs. The "Deploy to Cloudflare" setup page asks for both.
+# For local development, copy this file to .dev.vars (which is git-ignored) and fill it in.
+GARMIN_API_KEY= # Your Garmin Personal API key
+AUTH_PASSPHRASE= # A passphrase you make up, at least 16 characters

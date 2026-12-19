@@ -1,8 +1,11 @@
 # garmin-mcp
 
-A private, read-only remote MCP server for my own Garmin data, running as a Cloudflare Worker.
+A private, read-only remote MCP server for your own Garmin data, running as a Cloudflare Worker.
+
+**Just want to use it? Follow the step-by-step guide in [SETUP.md](SETUP.md).** No coding needed.
+
 It calls Garmin's official [Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)
-with a Personal API key and can be added to Claude as a custom connector.
+with your own Personal API key and can be added to Claude as a custom connector.
 
 - **Read-only.** The Worker only sends `GET` requests to Garmin's data endpoints. The Personal API has no write access anyway.
 - **Private.** `/mcp` requires an OAuth access token, and tokens are only issued after typing a passphrase on the sign-in page.
@@ -34,6 +37,9 @@ Everything lives in one KV namespace (`OAUTH_KV`) in the Cloudflare account the 
 - the current Garmin access token (expires within 24 hours), so the key isn't exchanged on every request
 
 ## Deploy
+
+The simplest way is the button in [SETUP.md](SETUP.md), which asks for the two secrets and deploys a copy
+to your own Cloudflare account. To deploy from the command line instead:
 
 Needs a Cloudflare API token with **Workers Scripts: Edit** and **Workers KV Storage: Edit**.
 
