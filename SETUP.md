@@ -123,3 +123,10 @@ First, open your copy's web address again. The page there checks both secrets an
 - **Your health data isn't stored.** It passes from Garmin, through your copy, to Claude when you ask a question.
 - **One copy per person.** Garmin's terms say a personal key is for your own use only, so don't connect
   other people to your copy. Send them this guide instead.
+
+## Disclaimer
+
+This is an independent, free project. It is not made by, affiliated with or endorsed by Garmin. It is not
+a medical device, and nothing Claude tells you from this data is medical advice; talk to a doctor about
+health concerns. You run your own copy on your own accounts at your own risk, and the code comes as is,
+with no warranty (see [LICENSE](LICENSE)).

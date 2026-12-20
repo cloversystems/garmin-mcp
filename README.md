@@ -75,3 +75,14 @@ npm run test:e2e        # OAuth sign-in, every tool, lockout
 ```
 
 `.dev.vars` is git-ignored. `GARMIN_API_BASE` exists for this test only; leave it unset in production.
+
+## Disclaimer
+
+This is an independent project. It is not made by, affiliated with or endorsed by Garmin; "Garmin" and
+"Body Battery" are trademarks of Garmin Ltd. or its subsidiaries. It is not a medical device and nothing
+it returns is medical advice. You run your own copy on your own accounts, with your own Garmin key, at
+your own risk, and you are responsible for following Garmin's and Cloudflare's terms.
+
+## License
+
+[MIT](LICENSE). Provided as is, with no warranty.

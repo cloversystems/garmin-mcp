@@ -9,7 +9,7 @@
     "test:mock": "node test/mock-garmin.mjs",
     "test:e2e": "node test/e2e.mjs"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "^1.5.0",
     "@modelcontextprotocol/server": "^2.4.0",
