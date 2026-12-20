@@ -5,11 +5,12 @@ A private, read-only remote MCP server for your own Garmin data, running as a Cl
 **Just want to use it? Follow the step-by-step guide in [SETUP.md](SETUP.md).** No coding needed.
 
 It calls Garmin's official [Connect Personal API](https://developer.garmin.com/gc-developer-program/personal/personal-api)
-with your own Personal API key and can be added to Claude as a custom connector.
+with your own Personal API key. It speaks the open Model Context Protocol (MCP), so it works with any AI app
+that accepts a remote MCP server with OAuth sign-in: Claude, ChatGPT, Grok and others.
 
 - **Read-only.** The Worker only sends `GET` requests to Garmin's data endpoints. The Personal API has no write access anyway.
 - **Private.** `/mcp` requires an OAuth access token, and tokens are only issued after typing a passphrase on the sign-in page.
-- **No health data is stored.** Data goes Garmin → Worker → Claude and is not written anywhere by the Worker. Request logging is off.
+- **No health data is stored.** Data goes Garmin → Worker → your AI app and is not written anywhere by the Worker. Request logging is off.
 - **No secrets in the repo.** The Garmin key and the passphrase are Worker secrets. The Garmin account password is never used.
 
 ## Tools
@@ -53,11 +54,19 @@ npx wrangler secret put AUTH_PASSPHRASE   # 16+ characters; what you type to sig
 
 Secrets can also be set in the Cloudflare dashboard: Workers → garmin-mcp → Settings → Variables and Secrets.
 
-## Add to Claude
+## Connect an AI app
 
-Settings → Connectors → Add custom connector, with the URL `https://garmin-mcp.<your-subdomain>.workers.dev/mcp`.
-Claude opens the sign-in page; type the passphrase and choose Allow. You stay signed in while the
-connector is in use and are asked again after 30 days without use.
+The connector address is `https://garmin-mcp.<your-subdomain>.workers.dev/mcp` (the Worker's home page shows
+it with a copy button). Each app opens the sign-in page; type the passphrase and choose Allow. You stay signed
+in while the connector is in use and are asked again after 30 days without use.
+
+| App | Where to add it | Notes |
+| --- | --- | --- |
+| Claude | Settings → Connectors → Add custom connector | The app this was built for |
+| ChatGPT | chatgpt.com/plugins → + → Add custom MCP server → OAuth | Web only. Not yet tested. OpenAI lists Pro, Business, Enterprise and Edu |
+| Grok | grok.com/connectors → New Connector → Custom | Not yet tested. xAI says available to all users |
+
+Step-by-step versions are in [SETUP.md](SETUP.md).
 
 ## Upkeep
 

@@ -1,6 +1,6 @@
-# Set up your own Garmin connector for Claude
+# Set up your own Garmin connector for your AI assistant
 
-This gives Claude read-only access to **your own** Garmin data: activities, sleep, HRV, heart rate,
+This gives your AI assistant (Claude, ChatGPT, Grok and others) read-only access to **your own** Garmin data: activities, sleep, HRV, heart rate,
 stress, Body Battery and weight. You run your own private copy. Nobody else, including whoever
 sent you this guide, can see your data, and you can't see theirs.
 
@@ -9,7 +9,7 @@ It takes about 10 minutes. It's free. You don't need to write or read any code.
 ## What you need before you start
 
 - A Garmin watch and a Garmin Connect account (the one your watch syncs to).
-- A Claude account on a plan that allows custom connectors.
+- An AI app that allows custom connectors: Claude, ChatGPT or Grok (see Step 4 for which plans).
 - A free **Cloudflare** account. This is where your private copy runs. You can create it during Step 2.
 - A free **GitHub** account. Cloudflare saves your copy of the code there. You can create it during Step 2.
 - A password manager or a notes app, to save two things you'll create along the way.
@@ -67,22 +67,57 @@ This passphrase is what stops anyone else from connecting to your copy.
 
    If the page shows a red ✗ instead, it tells you exactly what to fix.
 
-## Step 4: Add it to Claude
+## Step 4: Add it to your AI app
+
+Your connector uses an open standard called MCP, so it isn't tied to one AI app. Pick the app you use.
+In every case you'll paste the connector address you copied in Step 3, then type your passphrase from
+Step 2 on the sign-in page and tap **Allow**.
+
+### Claude
 
 1. In Claude, open **Settings**, then **Connectors**.
    (If you don't see this in the phone app, open https://claude.ai in a browser instead.)
 2. Choose **Add custom connector**.
-3. Name it `Garmin` and paste the connector address you copied in Step 3.
+3. Name it `Garmin` and paste your connector address.
 4. Tap **Add**, then **Connect**.
-5. A sign-in page opens. Type your passphrase from Step 2 and tap **Allow**.
+5. Type your passphrase and tap **Allow**.
+
+### ChatGPT (not yet tested with this connector)
+
+This has to be done in a web browser, not the phone app. OpenAI's help pages list custom connectors
+for Pro, Business, Enterprise and Edu plans; on Business, Enterprise and Edu an admin may have to add it.
+If you don't see the option below, your plan doesn't offer it.
+
+1. Open **https://chatgpt.com/plugins** in a browser.
+2. Select the **+** button, then **Add custom MCP server**.
+3. Name it `Garmin`. Under **Connection**, paste your connector address.
+4. For authentication, choose **OAuth**.
+5. Read the warning, tick **I understand and want to continue**, then select **Create as a plugin**.
+6. Type your passphrase and tap **Allow** when the sign-in page opens.
+7. Install the plugin. In a new chat, type `@` and pick `Garmin`, then ask your question.
+
+### Grok (not yet tested with this connector)
+
+xAI's help pages say connectors are available to all Grok users. On Grok Business and Enterprise, a
+team admin has to add it first.
+
+1. Open **https://grok.com/connectors** and sign in.
+2. Select **New Connector**, then **Custom**.
+3. Paste your connector address.
+4. Type your passphrase and tap **Allow** when the sign-in page opens.
+
+### Other AI apps
+
+Any app that lets you add a "remote MCP server" or "custom connector" with a sign-in should work the
+same way: paste the connector address, then sign in with your passphrase.
 
 ## Step 5: Try it
 
-Start a new chat in Claude and ask:
+Start a new chat and ask:
 
 > How did I sleep last night, according to my Garmin?
 
-If Claude answers with your sleep data, you're done.
+If it answers with your sleep data, you're done.
 
 ---
 
@@ -94,8 +129,8 @@ First, open your copy's web address again. The page there checks both secrets an
 | --- | --- |
 | Sign-in page says **"Not configured"** | The passphrase is missing or shorter than 16 characters. Fix it using "Changing a secret" below. |
 | **"That passphrase was not correct"** | Type it again carefully. After 5 wrong tries, sign-in locks for 15 minutes. |
-| Claude says the **Garmin key was rejected** | The key was mistyped or has expired. Create a new one (Step 1) and replace it using "Changing a secret" below. |
-| Claude says there is **no data** for a day | Sync your watch in the Garmin Connect app, then ask again. |
+| Your AI app says the **Garmin key was rejected** | The key was mistyped or has expired. Create a new one (Step 1) and replace it using "Changing a secret" below. |
+| It says there is **no data** for a day | Sync your watch in the Garmin Connect app, then ask again. |
 
 ### Changing a secret
 
@@ -109,24 +144,24 @@ First, open your copy's web address again. The page there checks both secrets an
 
 - **Your Garmin key expires** on the date you chose. Garmin emails you about a week before. When that
   happens, create a new key (Step 1) and replace the old one ("Changing a secret" above).
-- **Claude asks for your passphrase again** if you haven't used the connector for 30 days.
+- **Your AI app asks for your passphrase again** if you haven't used the connector for 30 days.
 
 ## To remove everything
 
-1. In Claude: Settings → Connectors → remove the Garmin connector.
+1. In your AI app: remove the Garmin connector (in Claude: Settings → Connectors).
 2. In Cloudflare: Workers & Pages → garmin-mcp → Settings → delete the Worker.
 3. In Garmin Connect: delete the key on the Personal API Key page.
 
 ## Good to know
 
 - **It's read-only.** It can't change, add or delete anything in your Garmin account.
-- **Your health data isn't stored.** It passes from Garmin, through your copy, to Claude when you ask a question.
+- **Your health data isn't stored.** It passes from Garmin, through your copy, to your AI app when you ask a question.
 - **One copy per person.** Garmin's terms say a personal key is for your own use only, so don't connect
   other people to your copy. Send them this guide instead.
 
 ## Disclaimer
 
 This is an independent, free project. It is not made by, affiliated with or endorsed by Garmin. It is not
-a medical device, and nothing Claude tells you from this data is medical advice; talk to a doctor about
+a medical device, and nothing an AI assistant tells you from this data is medical advice; talk to a doctor about
 health concerns. You run your own copy on your own accounts at your own risk, and the code comes as is,
 with no warranty (see [LICENSE](LICENSE)).

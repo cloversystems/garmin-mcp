@@ -1,6 +1,6 @@
 /**
  * The setup page at "/". It tells the person who deployed this copy whether the two secrets
- * are in place and gives them the address to paste into Claude. It shows no health data and
+ * are in place and gives them the address to paste into their AI app. It shows no health data and
  * no secret values, so it is safe to leave public.
  */
 import type { Env } from "./env";
@@ -44,7 +44,7 @@ export async function handleSetup(request: Request, env: Env): Promise<Response>
   .note { color: #555; font-size: .92rem; }
   .address { display: block; padding: .75rem; background: #f0f0f0; border-radius: .4rem; word-break: break-all; font: 14px ui-monospace, monospace; }
   button { margin-top: .6rem; padding: .6rem 1.1rem; font-size: 1rem; cursor: pointer; }
-  ol { padding-left: 1.2rem; }
+  ol { padding-left: 1.2rem; } .apps { list-style: disc; padding-left: 1.2rem; } .apps li { display: list-item; margin: .3rem 0; }
   @media (prefers-color-scheme: dark) { body { background: #161616; color: #eee; } .note { color: #aaa; } .address { background: #2a2a2a; } .ok .mark { color: #6fd487; } .bad .mark { color: #ff8a8a; } }
 </style>
 <h1>${ready ? "Your Garmin connector is ready" : "Your Garmin connector needs attention"}</h1>
@@ -55,12 +55,17 @@ ${row(garmin === "ok", "Garmin key", garminDetail)}
 <h2>Your connector address</h2>
 <code class="address" id="address">${address}</code>
 <button id="copy" type="button">Copy address</button>
-<h2>Add it to Claude</h2>
+<h2>Add it to your AI app</h2>
 <ol>
-  <li>In Claude, open <strong>Settings</strong>, then <strong>Connectors</strong>.</li>
-  <li>Choose <strong>Add custom connector</strong>, name it <em>Garmin</em>, and paste the address.</li>
-  <li>Tap <strong>Connect</strong>, type your passphrase, and tap <strong>Allow</strong>.</li>
-  <li>Ask Claude: <em>How did I sleep last night, according to my Garmin?</em></li>
+  <li>Add the address as a custom connector:
+    <ul class="apps">
+      <li><strong>Claude:</strong> Settings → Connectors → Add custom connector.</li>
+      <li><strong>ChatGPT</strong> (in a browser): chatgpt.com/plugins → + → Add custom MCP server → OAuth.</li>
+      <li><strong>Grok:</strong> grok.com/connectors → New Connector → Custom.</li>
+    </ul>
+  </li>
+  <li>When the sign-in page opens, type your passphrase and tap <strong>Allow</strong>.</li>
+  <li>Ask: <em>How did I sleep last night, according to my Garmin?</em></li>
 </ol>
 <p class="note">This page shows no health data and no secrets. Only someone with your passphrase can connect.</p>
 <script>
