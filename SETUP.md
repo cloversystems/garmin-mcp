@@ -4,7 +4,7 @@ This gives Claude read-only access to **your own** Garmin data: activities, slee
 stress, Body Battery and weight. You run your own private copy. Nobody else, including whoever
 sent you this guide, can see your data, and you can't see theirs.
 
-It takes about 15 minutes. It's free. You don't need to write or read any code.
+It takes about 10 minutes. It's free. You don't need to write or read any code.
 
 ## What you need before you start
 
@@ -54,23 +54,25 @@ This passphrase is what stops anyone else from connecting to your copy.
    - **AUTH_PASSPHRASE**: type the passphrase from Step 2.
 5. Leave everything else as it is and tap **Create and deploy**.
 6. Wait a minute or two until it says the deployment succeeded.
-7. Find your copy's web address. It looks like this:
+7. Open your copy's web address. Cloudflare shows it once the deployment finishes (tap **Visit**, or
+   the link ending in `workers.dev`). It looks like this:
 
    `https://garmin-mcp.YOUR-NAME.workers.dev`
 
    If Cloudflare asks you to choose a "workers.dev subdomain" along the way, pick any short name; that
    becomes the `YOUR-NAME` part.
 
-8. Add `/mcp` to the end and save the result. This is your **connector address**:
+8. You should see a page titled **"Your Garmin connector is ready"** with two green ticks.
+   Tap **Copy address**. That is your **connector address** (it ends in `/mcp`).
 
-   `https://garmin-mcp.YOUR-NAME.workers.dev/mcp`
+   If the page shows a red ✗ instead, it tells you exactly what to fix.
 
 ## Step 4: Add it to Claude
 
 1. In Claude, open **Settings**, then **Connectors**.
    (If you don't see this in the phone app, open https://claude.ai in a browser instead.)
 2. Choose **Add custom connector**.
-3. Name it `Garmin` and paste your connector address from Step 3 (the one ending in `/mcp`).
+3. Name it `Garmin` and paste the connector address you copied in Step 3.
 4. Tap **Add**, then **Connect**.
 5. A sign-in page opens. Type your passphrase from Step 2 and tap **Allow**.
 
@@ -85,6 +87,8 @@ If Claude answers with your sleep data, you're done.
 ---
 
 ## If something goes wrong
+
+First, open your copy's web address again. The page there checks both secrets and tells you what to fix.
 
 | What you see | What to do |
 | --- | --- |

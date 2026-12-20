@@ -136,3 +136,24 @@ export function splitRange(start: string, end: string, maxDays: number): Array<{
   }
   return windows;
 }
+
+const CHECK_FAILED_KEY = "garmin:key-check-failed";
+
+/**
+ * Whether the Garmin key is set and Garmin accepts it. Used by the public setup page, so a
+ * failure is remembered for a minute to keep that page from hammering Garmin.
+ */
+export async function checkGarminKey(env: Env): Promise<"ok" | "missing" | "rejected" | "unreachable"> {
+  if (!(env.GARMIN_API_KEY ?? env.Garmin_api_key ?? "").trim()) return "missing";
+  const recent = await env.OAUTH_KV.get(CHECK_FAILED_KEY);
+  if (recent === "rejected" || recent === "unreachable") return recent;
+  try {
+    await getToken(env);
+    return "ok";
+  } catch (error) {
+    const status = error instanceof GarminError ? error.status : undefined;
+    const result = status === 401 || status === 403 ? "rejected" : "unreachable";
+    await env.OAUTH_KV.put(CHECK_FAILED_KEY, result, { expirationTtl: 60 });
+    return result;
+  }
+}

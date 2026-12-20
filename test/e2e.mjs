@@ -43,6 +43,13 @@ const asm = await (await fetch(`${BASE}/.well-known/oauth-authorization-server`)
 assert.ok(asm.authorization_endpoint && asm.token_endpoint && asm.registration_endpoint);
 step("discovery metadata");
 
+// 2b. Setup page: status and the connector address, no secrets.
+const setup = await (await fetch(`${BASE}/`)).text();
+assert.match(setup, /connector is ready/);
+assert.ok(setup.includes(`${BASE}/mcp`));
+assert.ok(!setup.includes(PASSPHRASE) && !setup.includes("test-key"));
+step("setup page reports ready and shows the address");
+
 // 3. Register a client, as Claude does.
 const reg = await (
   await fetch(asm.registration_endpoint, {
@@ -182,7 +189,7 @@ assert.ok(tooLong.isError);
 step("bad dates and oversized ranges are rejected");
 
 const seen = await (await fetch("http://127.0.0.1:8799/__seen")).json();
-assert.equal(seen.tokenRequests, 1, "Garmin token is cached");
+assert.equal(seen.tokenRequests, 1, "Garmin token is cached (setup page and tools share it)");
 step("Garmin token exchanged once and reused");
 
 // 10. Refresh works; lockout after repeated failures.

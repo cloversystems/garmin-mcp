@@ -2,6 +2,7 @@
  * garmin-mcp: a private, read-only remote MCP server for one person's Garmin data.
  *
  *   /mcp        the MCP endpoint; requires an OAuth access token issued by this Worker
+ *   /           setup page: are the secrets in place, and the address to give Claude
  *   /authorize  the sign-in page (passphrase)
  *   the rest    OAuth discovery, token and client registration, served by the provider
  */
@@ -9,6 +10,7 @@ import { OAuthProvider } from "@cloudflare/workers-oauth-provider";
 import { createMcpHandler } from "agents/mcp/server";
 import { handleAuthorize, SCOPE } from "./authorize";
 import type { Env } from "./env";
+import { handleSetup } from "./setup";
 import { createServer } from "./tools";
 
 const DAY = 24 * 60 * 60;
@@ -23,11 +25,7 @@ const defaultHandler = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === "/authorize") return handleAuthorize(request, env);
-    if (pathname === "/") {
-      return new Response("garmin-mcp: private MCP server. Nothing to see here.\n", {
-        headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" },
-      });
-    }
+    if (pathname === "/" && request.method === "GET") return handleSetup(request, env);
     return new Response("Not found", { status: 404 });
   },
 };
